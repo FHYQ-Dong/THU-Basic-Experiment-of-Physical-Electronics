@@ -1,0 +1,159 @@
+\documentclass[utf8]{article}
+\usepackage{ctex}
+\usepackage{amsmath}
+\usepackage{circuitikz}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{pdfpages}
+\usepackage{booktabs}
+\usepackage{subfigure}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{physics}
+% math font
+\usepackage{mathrsfs}
+\usepackage{multirow}
+\usepackage{inputenc}
+\usepackage{fancyhdr}
+\usepackage{rotating}
+\usepackage{listings}
+\usepackage[dvipsnames]{xcolor}
+
+
+\title{实验一~~半导体基本工艺训练~~预习报告}
+\author{FHYQ-Dong}
+\date{\zhtoday}
+
+\geometry{a4paper, scale=0.8}
+\setlength{\columnsep}{20pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\lhead{物理电子学基础实验}
+\rhead{实验一预习报告}
+\cfoot{---~\thepage~---}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=black,      
+    urlcolor=black,
+    citecolor=black,
+}
+
+\lstset{
+    language=Verilog, % 设置语言
+    basicstyle=\ttfamily, % 设置字体族
+    breaklines=true, % 自动换行
+    keywordstyle=\bfseries\color{NavyBlue}, % 设置关键字为粗体，颜色为 NavyBlue
+    emphstyle=\bfseries\color{Rhodamine}, % 强调词样式设置
+    commentstyle=\itshape\color{black!50!white}, % 设置注释样式，斜体，浅灰色
+    stringstyle=\bfseries\color{PineGreen!90!black}, % 设置字符串样式
+    columns=flexible,
+    numbers=left, % 显示行号在左边
+    numbersep=2em, % 设置行号的具体位置
+    numberstyle=\footnotesize, % 缩小行号
+    frame=single, % 边框
+    framesep=1em % 设置代码与边框的距离
+}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{fancy}
+
+
+\section{实验目的}
+\begin{enumerate}
+    \item 掌握半导体衬底芯片的解理原理和方法
+    \item 掌握芯片的清洗方法并了解溶剂的特性
+    \item 掌握紫外光刻技术的基本原理和实验方法
+\end{enumerate}
+
+
+\section{实验背景}
+\subsection{实验原理}
+% 说明本实验所要用到的光刻胶、光刻机、匀胶台、电热板、超声波清洗器等的作用和功能。
+\begin{enumerate}
+    \item \textbf{解理：}晶体在外力作用下严格沿着一定结晶方向破裂，并且能裂出光滑平面的性质称为解理，这些平面称为解理面。解理面一般平行于晶体格架中质点最紧密，联结力最强的面。因为垂直这种面的联结力较弱，晶粒易于平行此面破裂。相对来说，面与面之间的联结力最弱。解理是反映晶体构造的重要特征之一，且较晶形具有更为普遍的意义。由于解理面一般光滑平整，是晶面间距最大，面密度最大的晶面，这样就造成解理面的晶面指数一般较低，如硅晶片最易沿\{111\}面解理，其次是 \{110\}面。
+    \item \textbf{清洗：}芯片表面的金属、有机残留和灰尘将对后续工艺步骤产生很大的影响，因此，芯片的清洗往往是半导体微纳加工工艺中不可缺少的第一步。常用的硅片清洗方法一般为超声清洗和化学清洗。
+    \begin{itemize}
+        \item \textbf{超声清洗：}利用超声波振动对处于液体中的芯片进行清洗的方法。将芯片置于槽内液体中，能量由振子通过槽底传给液体，并以声波波前的形式通过液体。当振动足够强时，液体中产生许许多多的微空腔，叫空腔泡。超声清洗的能量就存在于这些泡中，泡遇到硅片表面将破裂，巨大的能量将起到清洗的作用。
+        \item \textbf{化学清洗：}利用化学溶剂对芯片表面的污染物进行溶解和去除的方法。常用的有机溶剂有丙酮、酒精等，常用的无机溶剂有去离子水、硫酸、氢氟酸等。
+    \end{itemize}
+    \item \textbf{光刻：}光刻是一种复印图像和化学腐蚀相结合的综合性技术，常规光刻技术是采用波长为$200\sim450$nm的紫外光作为图像信息载体，以光致抗蚀剂（光刻胶）为中间（图像记录） 媒介实现图形的变换、转移和处理，最终把图像信息传递到晶片（主要指硅片）或介质层上的一种工艺。
+\end{enumerate}
+
+\subsection{实验设备}
+\begin{enumerate}
+    \item \textbf{光刻胶：}光刻胶是一种对光敏感的高分子材料，通常由感光剂、树脂和溶剂组成。根据光刻胶在曝光后被光照射的部分是溶解还是不溶解于显影液，光刻胶可分为正型光刻胶和负型光刻胶两种。正型光刻胶在曝光后被光照射的部分会变得易溶于显影液，而负型光刻胶在曝光后被光照射的部分会变得不溶于显影液。
+    \item \textbf{光刻机：}用于对涂覆光刻胶的芯片进行紫外曝光，将掩模版上的图形转移到光刻胶层。
+    \item \textbf{匀胶台：}通过将芯片吸附在转台上，转台高速旋转将光刻胶均匀地涂抹于芯片上。设置不同的转速可以控制光刻胶薄膜的厚度。
+    \item \textbf{电热板：}用于对涂覆光刻胶的芯片进行前烘（去除光刻胶中水分，使光刻胶更牢固粘附）和后烘（去除显影定影后的水汽，使光刻图案更牢固）。
+    \item \textbf{超声波清洗器：}利用超声波振动对处于液体中的芯片进行清洗的设备。
+\end{enumerate}
+
+
+\section{实验流程}
+\subsection{硅片解理（见图 \ref{fig:Si-Cleaving}）}
+\begin{enumerate}
+    \item 利用金刚石笔在硅片A点沿着晶向硅芯片边缘轻划数下，将划好的芯片略微垫高，在芯片B、C两端用镊子轻微用力，芯片自然解理。
+    \item 将切好的硅片沿着晶向<100>的方向在硅芯片边缘轻划数下，将划好的芯片略微垫高，在芯片A、D两端用镊子轻微用力，芯片自然解理。
+    \item 重复上述两步直到芯片大小合适。
+\end{enumerate}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{images/Si-Cleaving.png}
+    \caption{硅片解理示意图}
+    \label{fig:Si-Cleaving}
+\end{figure}
+
+\subsection{硅片清洗}
+\begin{enumerate}
+    \item 用镊子将切好的硅片依次放入清洗芯片的石英架子上，然后将架子放入倒有分析纯丙酮溶液的烧杯中。
+    \item 分析纯丙酮超声清洗5分钟， 清除粘附的胶粘剂和部分残余有机物。
+    \item 分析纯无水乙醇超声清洗5分钟，再次溶解清洗残余有机物。
+    \item 去离子水超声清洗5分钟，清除乙醇及溶解物。
+    \item 利用橡皮吹球将芯片正反面的水吹干，放入芯片盒中静置干燥。
+\end{enumerate}
+
+\subsection{光刻}
+\begin{enumerate}
+    \item \textbf{旋转法涂覆光刻胶：}利用旋转法涂覆光刻胶，所使用的仪器是匀胶台。匀胶台通过将芯片吸附在转台上，转台高速旋转将光刻胶均匀地涂抹于芯片之上。在实验中，通过设置不同的转速可以控制光刻胶薄膜的厚度。
+    \item \textbf{前烘：}光刻胶均匀涂抹在衬底基片上之后，需要在热板上加热去除光刻胶中的水分,以坚固光刻胶的物理特性和化学特性。需要设定的参数为烘烤温度，实验过程中加热板表面温度很高，请避免皮肤直接接触热板，以免烫伤。
+    \item \textbf{紫外曝光：}通过擦拭清洗光刻模版后准备工作完毕，可进行光刻曝光。所用到的设备是紫外光刻机，包括紫外汞灯电源以及操作主台电源两个开关。开启光刻机时需先开启紫外汞灯电源，若工作指示灯亮，则表明紫外灯正常工作，若不亮，则长按触发键，直至指示灯亮为止，灯亮后，等待5min左右，待紫外汞灯充分预热功率稳定后，再打开主台电源。将光刻模板装载在光刻机上，对前烘后的芯片进行紫外曝光。
+    \item \textbf{显影定影：}将紫外曝光后的芯片从光刻机中取出，浸泡在显影溶剂中约几十秒，再利用定影液（本实验中为去离子水）定影，实现将模板上的图形转移到芯片上的光刻胶层。
+\end{enumerate}
+
+
+\section{思考题}
+\begin{enumerate}
+    \item \textbf{请画出晶体硅的各个晶向和晶面，并标出相应的晶向指数和晶面指数。} \\
+    答：如图 \ref{fig:Si-Crystal-Directions}. 
+    \item \textbf{本实验中先后用到丙酮、酒精和去离子水清洗Si片，是否可以变换清洗液体的顺序？为什么？} \\
+    答：不可以。丙酮主要用于清洗有机污染物，去离子水则用于清洗离子。但两者不互溶，所以需要在中间用酒精作为过渡。而若将去离子水放在前面，则会使得使用去离子水洗出的离子在丙酮中重新沉积在硅片上，达不到清洗的目的。
+    \item \textbf{实验中光刻使用的是正型光刻胶，如果使用负型光刻胶进行该实验，光刻模板应该怎样设计？} \\ 
+    答：负型光刻胶在曝光后被光照射的部分会变得不溶于显影液，所以模板上需要将原本透明的部分变为不透明，而将原本不透明的部分变为透明。
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \subfigure[100晶向和晶面]{\includegraphics[width=0.25\linewidth]{images/Si-100.png}}
+    \quad
+    \subfigure[110晶向和晶面]{\includegraphics[width=0.25\linewidth]{images/Si-110.png}}
+    \quad
+    \subfigure[111晶向和晶面]{\includegraphics[width=0.25\linewidth]{images/Si-111.png}}
+    \\
+    \subfigure[112晶向和晶面]{\includegraphics[width=0.25\linewidth]{images/Si-112.png}}
+    \quad
+    \subfigure[113晶向和晶面]{\includegraphics[width=0.25\linewidth]{images/Si-113.png}}
+    \quad
+    \subfigure[114晶向和晶面]{\includegraphics[width=0.25\linewidth]{images/Si-114.png}}
+    \caption{晶体硅的各个晶向和晶面}
+    \label{fig:Si-Crystal-Directions}
+\end{figure}
+
+\end{document}

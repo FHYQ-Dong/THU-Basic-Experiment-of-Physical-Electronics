@@ -1,0 +1,269 @@
+\documentclass[utf8]{article}
+\usepackage{ctex}
+\usepackage{amsmath}
+\usepackage{circuitikz}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{pdfpages}
+\usepackage{booktabs}
+\usepackage{subfigure}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{physics}
+% math font
+\usepackage{mathrsfs}
+\usepackage{multirow}
+\usepackage{inputenc}
+\usepackage{fancyhdr}
+\usepackage{rotating}
+\usepackage{listings}
+\usepackage[dvipsnames]{xcolor}
+
+
+\title{实验二~~新型SPP波导结构的工艺制备~~总结报告}
+\author{FHYQ-Dong}
+\date{\zhtoday}
+
+\geometry{a4paper, scale=0.8}
+\setlength{\columnsep}{20pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\lhead{物理电子学基础实验}
+\rhead{实验二总结报告}
+\cfoot{---~\thepage~---}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=black,      
+    urlcolor=black,
+    citecolor=black,
+}
+
+\lstset{
+    language=Verilog, % 设置语言
+    basicstyle=\ttfamily, % 设置字体族
+    breaklines=true, % 自动换行
+    keywordstyle=\bfseries\color{NavyBlue}, % 设置关键字为粗体，颜色为 NavyBlue
+    emphstyle=\bfseries\color{Rhodamine}, % 强调词样式设置
+    commentstyle=\itshape\color{black!50!white}, % 设置注释样式，斜体，浅灰色
+    stringstyle=\bfseries\color{PineGreen!90!black}, % 设置字符串样式
+    columns=flexible,
+    numbers=left, % 显示行号在左边
+    numbersep=2em, % 设置行号的具体位置
+    numberstyle=\footnotesize, % 缩小行号
+    frame=single, % 边框
+    framesep=1em % 设置代码与边框的距离
+}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{fancy}
+
+
+\section{实验目的}
+\begin{enumerate}
+    \item 了解微纳结构制备方法的基本原理和和工艺步骤
+    \item 掌握磁控溅射技术和湿法刻蚀的基本原理和工艺制备方法
+    \item 学习利用台阶仪和光学表面轮廓仪表征测试微纳薄膜
+\end{enumerate}
+
+
+\section{实验背景}
+\subsection{实验原理}
+% 解释湿法刻蚀、磁控溅射、台阶仪和光学表面轮廓仪等技术或仪器的工作原理
+\begin{itemize}
+    \item \textbf{湿法刻蚀：}利用溶液和材料进行化学反应，去除需要刻蚀的部分，从而实现预期结构。湿法刻蚀可以分为等向性蚀刻与非等向性蚀刻。大部份的湿蚀刻液均是等向性，即对蚀刻接触点的任何方向，腐蚀速率并无明显差异。当非等向性蚀刻时，刻蚀速率是有赖于晶向的。如在腐蚀硅材料的时候，不同的硅晶面腐蚀速率相差极大，尤其是<111>方向，比<100>或是<110>方向的腐蚀速率小一到两个数量级。因此，腐蚀速率最慢的晶面，往往便是腐蚀后留下的特定面。湿法刻蚀的结果与刻蚀溶液的浓度，刻蚀时间，反应温度，搅拌方式都存在联系。一般情况下，刻蚀溶液的浓度越高，反应温度越高，薄膜的刻蚀速率越快。为了更好地控制刻蚀程度，通常在控制其它参数保证不变的情况下，调整刻蚀时间从而达到预期刻蚀深度。
+    \item \textbf{磁控溅射：}磁控溅射是利用等离子体中的离子轰击靶材，使靶材原子从靶材表面溅射出来，并沉积在衬底上形成薄膜的一种物理气相沉积方法。在高真空中通入氩气，并在靶（阴极）与腔体/基片（阳极）间施加负偏压点燃辉光放电，产生等离子体。靶后永磁体在靶面形成平行磁场，与垂直电场构成$\mathbf{E}\times\mathbf{B}$约束，使电子在靶前回旋，驻留时间显著增加，因而电离率提高、局域形成高密度等离子体。被加速的$Ar^+$轰击靶面，将靶原子以动量传递方式溅出为中性粒子；这些粒子在稀薄气体中传播并在基片上成核生长为薄膜。由于电子主要滞留于靶前，基片受电子轰击较弱，可在较低温升下实现高效、低损伤沉积。
+    \item \textbf{台阶仪：}当触针沿被测表面轻轻滑过时，由于表面有微小的峰谷使触针在滑行的同时，还沿峰谷作上下运动；触针的运动情况就反映了表面轮廓的情况；传感器输出的电信号经测量电桥后，输出与触针偏离平衡位置的位移成正比的调幅信号；经放大与相敏整流后，可将位移信号从调幅信号中解调出来，得到放大了的与触针位移成正比的缓慢变化信号；再经噪音滤波器、波度滤波器进一步滤去调制频率与外界干扰信号以及波度等因素对粗糙度测量的影响。
+    \item \textbf{光学表面轮廓仪：}利用光学轮廓仪可以在非接触的情况下对样品表面进行二维区域表征。具体而言，该仪器主要应用于测量台阶高度、表面粗糙度、轮廓形状等。光学轮廓仪具有非接触式、快速成像、易于保养的优点。本实验所使用的是Profilm3D光学轮廓仪，使用垂直干涉扫描(WLI)与相位干涉(PSI)技术，配备100mm量程自动XY样品位移台，4孔物镜转台和手动调平装置。垂直干涉扫描（WLI），又称白光干涉扫描，应用于对各种精密器件表面进行纳米级测量。光源发出的光首先经过扩束和准直，随后分光棱镜将其分成两束，分别经过被测表面和参考镜反射并最终汇聚发生干涉，形成干涉图样。显微镜将被测表面的形貌特征转化为干涉条纹信号，通过测量干涉条纹的变化即可以测量表面三维形貌。 
+\end{itemize}
+
+\subsection{实验设备}
+% 说明本实验所要用到的溅射台系统的主要组成部分及功能，以及台阶仪和光学表面轮廓仪的功能与特点。
+\begin{itemize}
+    \item \textbf{溅射台：}主要由以下部分组成：
+    \begin{itemize}
+        \item 真空腔：提供溅射所需的高真空环境；
+        \item 金靶：作为溅射的靶材，提供溅射原子；
+        \item 机械泵、分子泵：用于抽取腔体内的空气，达到所需的真空度。机械泵用于初级抽气，分子泵用于高真空抽气；
+        \item 氮气瓶、氩气瓶：提供溅射所需的工作气体，氩气用于产生等离子体，氮气用于放置、取出芯片时平衡内外气压；
+        \item 电源、电表：提供靶材所需的电压，并监测其工作状态。
+    \end{itemize}
+    \item \textbf{台阶仪：}本实验所使用的台阶仪使用的就是 LVDT 传感器。LVDT 传感器的结构由铁心、衔铁、初级线圈、次级线圈组成，初级线圈、次级线圈分布在线圈骨架上，线圈内部有一个可自由移动的杆状衔铁；当衔铁处于中间位置时，两个次级线圈产生的感应电动势相等，这样输出电压为 0；当衔铁在线圈内部移动并偏离中心位置时，两个线圈产生的感应电动势不等，有电压输出，其电压大小取决于位移量的大小，该传感器具有原理直观、结构简单、工作可靠、使用寿命长；灵敏度高、线性范围宽、重复性好、分辨率高、应用广、适合于不同的应用、结构对称、零位可恢复的优点。台阶仪测量精度较高、量程大、测量结果稳定可靠、重复性好，此外它还可以作为其它形貌测量技术的比对。但是台阶仪也有其局限：
+    \begin{enumerate}
+        \item 由于测头与测件相接触造成的测头变形和磨损，使仪器在使用一段时间后测量精度下降；
+        \item 测头为了保证耐磨性和刚性而不能做得非常细小尖锐，如果测头头部曲率半径大于被测表面上微观凹坑的半径必然造成该处测量数据的偏差；
+        \item 为使测头不至于很快磨损，测头的硬度一般都很高，因此不适于精密零件及软质表面的测量。
+    \end{enumerate}
+    \item \textbf{光学表面轮廓仪：}本实验所使用的是 Profilm3D 光学轮廓仪，使用垂直干涉扫描(WLI)与相位干涉(PSI)技术，配备100mm量程自动XY样品位移台，4孔物镜转台和手动调平装置。其中，垂直干涉扫描技术可以实现$50\mathrm{nm}\sim100\mathrm{mm}$厚度范围测量，相位干涉技术可以实现$0\sim3\mu\mathrm{m}$厚度范围的测量。垂直干涉扫描（WLI），又称白光干涉扫描，应用于对各种精密器件表面进行纳米级测量。光源发出的光首先经过扩束和准直，随后分光棱镜将其分成两束，分别经过被测表面和参考镜反射并最终汇聚发生干涉，形成干涉图样。显微镜将被测表面的形貌特征转化为干涉条纹信号，通过测量干涉条纹的变化即可以测量表面三维形貌。 
+\end{itemize}
+
+
+\section{实验流程}
+\subsection{湿法刻蚀}
+\begin{enumerate}
+    \item 准备金腐蚀液与清水
+    \item 用镊子夹住待刻蚀芯片，浸泡于腐蚀液中
+    \item 记录芯片与溶液反应时间
+    \item 立即取出芯片并置于清水中10s洗涤  
+\end{enumerate}
+
+\subsection{磁控溅射}
+\begin{enumerate}
+    \item 正确开启溅射台
+    \item 进行充气操作，开启反应腔
+    \item 正确放置芯片于溅射靶材下，关闭反应腔，并完成抽真空步骤。通过起辉操作（腔内电离电子获得足够的能量碰撞气体分子，使之电离或激发发光），进行磁控溅射
+    \item 充气开腔，取出芯片
+    \item 正确进行抬离操作，在显微镜下观察制备的波导图形，可进行封装
+\end{enumerate}
+
+\subsection{台阶仪}
+\begin{enumerate}
+    \item 将平台拉出，将样品放置于台阶仪样品台上。放置的时候需小心谨慎，避免损坏台阶仪针尖。将平台移入，粗调平台X-Y轴使sample置于针头之下；
+    \item 按下``tower down''按钮下针，针头碰触到sample后会立即回弹上来一小段，此时观察监视器，并微调平台 X-Y 轴把待测区域移到针头下；
+    \item 按下``Run Scan Routine Here''按钮即开始测量；测量时请勿碰触到光学桌，也尽量不要在旁边走动，以免影响量测结果；
+    \item 测量完成后需要对测量结果进行拉平处理。移动R和M光标到要拉平的位置，点选``Level the Trace'' 或F7即可；
+    \item 移动R和M光标到要量测的台阶的位置，按下F12即可得ASH的值；
+    \item 随后点击``Export''按钮将测量文件导出。
+\end{enumerate}
+
+\subsection{光学表面轮廓仪}
+\begin{enumerate}
+    \item 将待测芯片放置在样品台中央。转换物镜镜筒至合理倍数。利用水平仪和样品台侧面的两个旋钮进行调整，检查样品台是否水平。 
+    \item 打开电脑中控制软件，等待软件和仪器启动。 
+    \item 待控制页面出现，输入聚焦距离移动至$3000\mu\mathrm{m}$，点击移动。此时镜筒下移，光斑缩小汇聚。 
+    \item 利用X-Y平台模块内的手动输入或操作上下左右箭头按钮，调整芯片位置，保证光斑落于芯片待测区域。合理设置右侧变焦倍数、测量原理、扫描速度。
+    \item 选择自动对焦或操作上下箭头按钮，调整镜筒位置聚焦，左侧框内将呈现待测样品显微图像。 
+    \item 点击左上角开始键，完成测量。
+\end{enumerate}
+
+
+\section{实验总结}
+
+本次实验中，我们对上次实验制备的芯片半成品进行了刻蚀与溅射处理：针对硅+金膜芯片采用碘的碘化钾溶液进行湿法刻蚀，而硅芯片则使用金靶磁控溅射。两种方法均成功制得芯片后，我们借助显微镜、台阶仪及光学表面轮廓仪对其形貌进行了表征，实验最终顺利完成。
+
+\subsection{磁控溅射相关图片}
+\begin{figure}[H]
+    \centering
+    \subfigure[输入功率计，电压约400V，电流约0.1A]{
+        \includegraphics[width=0.27\linewidth]{images/输入功率.jpg}
+    }
+    \quad
+    \subfigure[功率匹配，实现射频电源与负载之间的阻抗匹配，最大化功率传输效率，前向功率约为30W，反射功率约为0W]{
+        \includegraphics[width=0.27\linewidth]{images/功率匹配.jpg}
+    }
+    \quad
+    \subfigure[起辉，腔内左下角可见氩气辉光]{
+        \includegraphics[width=0.27\linewidth]{images/Ar辉光.jpg}
+    }
+    \caption{磁控溅射相关图片}
+    \label{fig:magnetron_sputtering}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \subfigure[磁控溅射后、抬离前芯片]{
+        \includegraphics[width=0.4\linewidth]{images/抬离前芯片.jpg}
+    }
+    \quad
+    \subfigure[使用钥匙扣封装好后的芯片]{
+        \includegraphics[width=0.4\linewidth]{images/封装芯片.jpg}
+    }
+    \caption{磁控溅射后芯片相关图片}
+    \label{fig:after_sputtering}
+\end{figure}
+
+\subsection{芯片表征}
+\subsubsection{显微镜}
+\begin{figure}[H]
+    \centering
+    \subfigure[湿法刻蚀芯片，5倍]{
+        \includegraphics[width=0.4\linewidth]{images/显微镜-5x-Au.png}
+    }
+    \quad
+    \subfigure[湿法刻蚀芯片，50倍]{
+        \includegraphics[width=0.4\linewidth]{images/显微镜-50x-Au.png}
+    }
+    \\
+    \subfigure[磁控溅射芯片，5倍]{
+        \includegraphics[width=0.4\linewidth]{images/显微镜-5x-Si-goat.png}
+    }
+    \quad
+    \subfigure[磁控溅射芯片，50倍]{
+        \includegraphics[width=0.4\linewidth]{images/显微镜-50x-Si-goat.png}
+    }
+    \caption{显微镜下芯片图像}
+    \label{fig:microscope}
+\end{figure}
+图 \ref{fig:microscope} 中两种放大倍数的显微图片显示，边缘均清晰可见，未见明显污渍和划痕，表明操作时符合规定要求，没有明显失误。其中，湿法刻蚀芯片的金的部分的颜色较深，且有部分边缘重影效果，是因为我们在湿法刻蚀的步骤中，未对光刻胶层进行抬离。其中的颜色有一部分是光刻胶的颜色，边缘线条由金的边缘和光刻胶边缘共同构成。
+
+此外，相比于湿法刻蚀芯片，磁控溅射芯片的边缘更加曲折粗糙，这可能是由于磁控溅射芯片在抬离过程中光刻胶层的腐蚀效果不如湿法刻蚀中金的腐蚀效果好。
+
+\subsubsection{台阶仪}
+\begin{figure}[H]
+    \centering
+    \subfigure[湿法刻蚀芯片截屏]{
+        \includegraphics[width=0.4\linewidth]{images/台阶仪-湿法刻蚀.jpg}
+    }
+    \quad
+    \subfigure[湿法刻蚀芯片数据]{
+        \includegraphics[width=0.4\linewidth]{images/sfks.png}
+    }
+    \\
+    \subfigure[磁控溅射芯片]{
+        \includegraphics[width=0.4\linewidth]{images/台阶仪-磁控溅射.jpg}
+    }
+    \quad
+    \subfigure[磁控溅射芯片数据]{
+        \includegraphics[width=0.4\linewidth]{images/ckjs.png}
+    }
+    \caption{台阶仪测量结果}
+    \label{fig:stepper}
+\end{figure}
+图 \ref{fig:stepper} 中台阶仪测量结果显示，湿法刻蚀芯片的膜厚度约为3000nm，磁控溅射芯片的膜厚度约为60nm，两者差异较大，是由于在湿法刻蚀的步骤中，我们未对光刻胶层进行抬离，测量得到的膜厚度主要是光刻胶层的厚度。此外，由于磁控溅射的精度，其测量出来的曲线相比于湿法刻蚀的曲线更加粗糙。
+
+
+\subsubsection{光学表面轮廓仪}
+\begin{figure}[H]
+    \centering
+    \subfigure[湿法刻蚀芯片]{
+        \includegraphics[width=0.4\linewidth]{images/表面轮廓仪-Au.jpg}
+    }
+    \quad
+    \subfigure[磁控溅射芯片]{
+        \includegraphics[width=0.4\linewidth]{images/表面轮廓仪-Si-goat.jpg}
+    }
+    \caption{光学表面轮廓仪测量结果}
+    \label{fig:optical_profiler}
+\end{figure}
+图 \ref{fig:optical_profiler} 中光学表面轮廓仪测量结果显示，湿法刻蚀芯片的膜厚度约为3000nm，与台阶仪测量结果吻合。磁控溅射芯片图片中在彩色条纹中可见明显平直锐利的轮廓线条（图中偏右侧），符合预期。两个图片中的花纹是由于白光干涉造成的。由于操作不熟练和实验室环境所限，磁控溅射芯片的测量结果并不理想，未能测量出膜厚度。
+
+
+\section{思考题}
+\begin{enumerate}
+    \item \textbf{金的湿法刻蚀是等向刻蚀还是非等向刻蚀？为什么？} \\
+    答：金的湿法刻蚀是等向刻蚀。因为金属材料的晶体结构比较均匀，化学反应速率在各个方向上没有显著差异，所以刻蚀过程是各向同性的。
+    \item \textbf{表面轮廓仪与台阶仪有什么异同？各自有哪些用途？} \\
+    答：相同点：\begin{itemize}
+        \item 都用于测量材料表面的形貌和粗糙度。
+        \item 都可以提供高精度的测量结果。
+    \end{itemize}
+    不同点：\begin{itemize}
+        \item 台阶仪是接触式测量，通过机械触针直接接触样品表面，适用于测量较大尺度的台阶高度和粗糙度。光学表面轮廓仪是非接触式测量，利用光学干涉原理获取表面形貌，适用于纳米级别的高精度测量。
+        \item 台阶仪测量速度较慢，适合单点或线扫描测量；光学表面轮廓仪可以快速获取二维或三维表面数据，适合大面积扫描。
+        \item 台阶仪可能会对软质或精密表面造成损伤，而光学表面轮廓仪不会对样品造成任何物理接触和损伤。
+        \item 台阶仪的测量范围较小，通常在几毫米到几厘米之间；光学表面轮廓仪的测量范围可以从纳米级到毫米级，适用范围更广。
+    \end{itemize}
+    用途：\begin{itemize}
+        \item 台阶仪主要用于测量材料表面的台阶高度、粗糙度等参数，常用于半导体制造、材料科学等领域。
+        \item 光学表面轮廓仪广泛应用于纳米技术、微电子学、生物医学等领域，用于测量微纳米结构的表面形貌、粗糙度和轮廓形状。
+        \item 光学表面轮廓仪还可以用于质量控制和研发过程中，帮助优化制造工艺和材料性能。
+    \end{itemize}
+\end{enumerate}
+
+\end{document}

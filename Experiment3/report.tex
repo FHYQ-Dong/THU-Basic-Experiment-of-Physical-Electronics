@@ -1,0 +1,243 @@
+\documentclass[utf8]{article}
+\usepackage{ctex}
+\usepackage{amsmath}
+\usepackage{circuitikz}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{pdfpages}
+\usepackage{booktabs}
+\usepackage{subfigure}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{physics}
+% math font
+\usepackage{mathrsfs}
+\usepackage{multirow}
+\usepackage{inputenc}
+\usepackage{fancyhdr}
+\usepackage{rotating}
+\usepackage{listings}
+\usepackage[dvipsnames]{xcolor}
+
+
+\title{实验三~~新型SPP波导特性的测试~~总结报告}
+\author{FHYQ-Dong}
+\date{\zhtoday}
+
+\geometry{a4paper, scale=0.8}
+\setlength{\columnsep}{20pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\lhead{物理电子学基础实验}
+\rhead{实验三总结报告}
+\cfoot{---~\thepage~---}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=black,      
+    urlcolor=black,
+    citecolor=black,
+}
+
+\lstset{
+    language=Verilog, % 设置语言
+    basicstyle=\ttfamily, % 设置字体族
+    breaklines=true, % 自动换行
+    keywordstyle=\bfseries\color{NavyBlue}, % 设置关键字为粗体，颜色为 NavyBlue
+    emphstyle=\bfseries\color{Rhodamine}, % 强调词样式设置
+    commentstyle=\itshape\color{black!50!white}, % 设置注释样式，斜体，浅灰色
+    stringstyle=\bfseries\color{PineGreen!90!black}, % 设置字符串样式
+    columns=flexible,
+    numbers=left, % 显示行号在左边
+    numbersep=2em, % 设置行号的具体位置
+    numberstyle=\footnotesize, % 缩小行号
+    frame=single, % 边框
+    framesep=1em % 设置代码与边框的距离
+}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{fancy}
+
+
+\section{实验目的}
+\begin{enumerate}
+    \item 了解微纳结构SPP波导模式激励和探测的基本原理
+    \item 掌握长程SPP波导的激励和测试方法以及检测设备的使用方法
+    \item 测试长程SPP波导的导光特性并加深波导模式概念的理解
+\end{enumerate}
+
+
+\section{实验背景}
+\subsection{实验原理}
+% 解释SPP和长程SPP的物理原理、模场特性，基于End-Fire方法进行长程SPP模式激励的原理。
+\begin{itemize}
+    \item \textbf{表面等离子激元（SPP）：}电磁波在射入金属后以指数衰减，因此电磁波一般沿着金属表面传播。入射的电磁波会引起金属内部电子的重新分布，形成新的电磁场。该电磁场与入射电磁波相互耦合形成的即是SPP.一般介质中，仅有TM模式存在“沿x方向传播，沿z方向衰减”的束缚解。 
+    \item \textbf{长程SPP（LR-SPP）：}由于SPP在金属内部以指数衰减，因此在金属膜较厚时其上下表面可以支持两个独立的SPP模式，而当金属膜较薄时，上下表面的SPP发生耦合。由于介质-金属-介质结构满足镜像对称，其耦合模式的本征模可以选为沿z向对称和反对称模式$\cosh, \sinh$. 对于对称的磁场分量$H_y \sim \cosh(z)$，其电场$E \sim \partial_z H_y \sim \sinh(z)$为反对称模式，欧姆耗散$\sim \int |E|^2$较小，称为LR-SPP. 
+    \item \textbf{模场特性：}若将水平方向上无限大的薄金属膜变为有限宽度的薄金属条，LR-SPP模场将额外受到y方向的边界条件束缚。图 \ref{fig:LR-SPP-mode} 展示了薄金属条的LR-SPP模场分布。
+    \begin{figure}[H]
+        \centering
+        \subfigure[LR-SPP模场仿真结果]{
+            \includegraphics[width=0.3\linewidth]{images/LRSPP-mode-1.png}
+            \label{fig:LR-SPP-mode-sim}
+        }
+        \quad
+        \subfigure[LR-SPP模场实际测量结果]{
+            \includegraphics[width=0.3\linewidth]{images/LRSPP-mode-2.png}
+            \label{fig:LR-SPP-mode-meas}
+        }
+        \caption{LR-SPP模场分布}
+        \label{fig:LR-SPP-mode}
+    \end{figure}
+    \item \textbf{End-Fire激励：}SPP的传播常数（动量）$\beta_{SPP} > k_0$，因此无法通过自由空间光直接激励SPP.而End-Fire方法是将光纤的端面与波导端面紧密接触，通过将光纤中的TM波与SPP模式进行动量匹配和模式重叠来激励SPP.
+\end{itemize}
+
+
+\subsection{测试装置}
+图 \ref{fig:Test-System-Overall} 展示了测试系统整体图。
+\begin{figure}[H]
+    \centering
+    \subfigure[测试系统示意图]{\includegraphics[width=0.4\linewidth]{images/Test-System-Overall-1.png}}
+    \quad
+    \subfigure[测试系统实物图]{\includegraphics[width=0.4\linewidth]{images/Test-System-Overall-2.png}}
+    \caption{测试系统整体图}
+    \label{fig:Test-System-Overall}
+\end{figure}
+
+图 \ref{fig:Test-System-Laser} 为单波长1550nm激光器，通过调节红色旋钮可以控制激光器的输出功率。数字面板显示了激光器的工作电流，其数值大小对应于激光器的输出功率。图 \ref{fig:Test-System-PowerMeter} 为手持式光功率计，可以通过功率计上的相应按钮对功率计的计量单位、探测波长等参数进行设置。
+\begin{figure}[H]
+    \centering
+    \subfigure[单波长1550nm激光器]{
+        \includegraphics[width=0.4\linewidth]{images/Test-System-Laser.png}
+        \label{fig:Test-System-Laser}
+    }
+    \quad
+    \subfigure[手持式光功率计]{
+        \includegraphics[width=0.2\linewidth]{images/Test-System-PowerMeter.png}
+        \label{fig:Test-System-PowerMeter}
+    }
+\end{figure}
+
+图 \ref{fig:Test-System-ManualOpticalCoupling} 为手动光学耦合系统，它由手动调节轴，样品台以及光纤夹具构成。通过调节手动调节轴可以实现光纤夹具台在x,y,z三个维度上的移动，如图 \ref{fig:Test-System-ManualOpticalCoupling-Detail} 所示，每个轴向上分别有微调和粗调两个调节螺杆。这样，实验中可以通过调节``手动调节轴''来实现输入光纤、输出光纤与LR-SPP波导的对准，从而激励并探测到LR-SPP模式。
+
+\begin{figure}[H]
+    \centering
+    \subfigure[手动光学耦合系统]{
+        \includegraphics[width=0.35\linewidth]{images/Test-System-ManualOpticalCoupling.png}
+        \label{fig:Test-System-ManualOpticalCoupling}
+    }
+    \quad
+    \subfigure[手动调节轴示意图]{
+        \includegraphics[width=0.25\linewidth]{images/Test-System-ManualOpticalCoupling-Detail.png}
+        \label{fig:Test-System-ManualOpticalCoupling-Detail}
+    }
+    \caption{手动光学耦合系统}
+\end{figure}
+
+
+\section{实验流程}
+\begin{enumerate}
+    \item 通过显微镜仔细观察LR-SPP光波导，描述所观察到的波导特征。
+    \item 学习手动集成波导测试系统上的所有设备，掌握各设备的使用方法。
+    \item 在手动集成波导测试系统上调节输入和输出光纤, 完成两个拉锥光纤的对准，并记录光纤耦合输出光功率。
+    \item 在手动集成波导测试系统上调节输入和输出光纤，使输入、输出光纤和LR-SPP波导平行对准，且光纤的模场能够最大程度地与波导进行耦合。此项步骤是实现光波导LR-SPP模式有效激励及测试的关键。
+    \item 偏振态标定（省略，可能是因为本次实验激光光源到测试芯片距离较近，无需经过场地光纤，偏振漂移较小）。
+    \item 利用手动集成波导测试系统，设计合理的实验步骤，对LR-SPP波导输出功率分布进行测量。记录测量数据，得到LR-SPP波导模式的输出光功率分布数据，将记录结果画在实验报告中。
+    \item 总结测试过程、测试数据和实验心得，写在实验报告中。
+\end{enumerate}
+
+
+\section{实验总结}
+实验过程中依次完成了：光纤与光纤对准、测量光纤对光纤功率、光纤与LR-SPP波导对准、测量LR-SPP波导输出功率四个实验操作。测得光纤对光纤功率为$-4.01\mathrm{dBm}$，LR-SPP波导输出功率如表 \ref{tab:LR-SPP-Power-Measurement} 所示，并绘制成图 \ref{fig:LR-SPP-Power-Measurement}.
+
+从图 \ref{fig:LR-SPP-Power-Measurement} 中可以看出，y和z方向上的光强大致符合中心强两边弱的分布，但是最大处并不处于中中心位置。这可能是由于波导两侧的介质并不完全对称，也可能是由于光纤与波导的对准并不完全理想。
+
+此外，由于旋钮调节精度的限制和波导的厚度较小，z方向上测量的数据点较少，且未能观察到图 \ref{fig:LR-SPP-mode-sim} 中仿真结果体现的光场在波导内部下降的现象。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{images/LR-SPP-Power-Measurement.png}
+    \vspace{-2em}
+    \caption{LR-SPP波导输出功率测量结果}
+    \label{fig:LR-SPP-Power-Measurement}
+\end{figure}
+
+
+\section{思考题}
+\begin{enumerate}
+    \item \textbf{思考输入光偏振态对测量结果的影响，并分析其原因。} \\ 
+    答：一般的介质-金属界面附近，仅有TM模式存在“沿x方向传播，沿z方向衰减”的束缚解。因此，SPP为TM波。若输入偏振态不完全是TM模式，则会导致耦合效率降低，输出功率降低，体现为测量结果普遍减小。
+    \item \textbf{分析输入、输出光纤与波导的间距对长程SPP激励、探测效率的影响。} \\
+    答：所用光纤为拉锥透镜光纤，其将光纤内部的光”聚焦“到工作点上（图 \ref{fig:Tapered-Fiber}），因此光纤与波导的间距应当与其工作距离相匹配。过远或过近均会导致输入光场在波导处的强度较低，虽然能够激励起SPP（沿x方向上传播常数$\beta$基本不变），但是耦合效率较低，输出功率较低。此外，过近可能会导致光纤端面与波导碰撞。
+    \item \textbf{观测LR-SPP波导z方向与y方向上的输出功率分布，思考影响光功率分布的因素。} \\
+    答：y和z方向上的光强大致符合中心强两边弱的分布，但是最大处并不处于中中心位置。影响光功率分布的因素主要有以下几点：
+    \begin{itemize}
+        \item 波导结构：包括金属的厚度、宽度以及两侧介质的折射率等均会影响LR-SPP模式的模场分布及传播损耗，进而影响输出功率分布。
+        \item 光纤与波导的对准情况：光纤与波导的相对位置、角度等均会影响耦合效率，从而影响输出功率分布。
+        \item 输入光功率及偏振态：输入光功率越大，输出功率越大；输入光偏振态若不完全为TM模式，则会导致耦合效率降低，输出功率降低。
+    \end{itemize}
+    \item \textbf{试将所测得的波导输出功率最大值与激光器的实际输入功率进行比较，造成这两个功率值差异的原因是什么？} \\
+    答：光路上所有器件均存在损耗。测得的光纤对光纤功率大致包括了偏振控制器、探测器、光纤对光纤耦合损耗、光纤内部传输损耗等；测得的LR-SPP输出功率在上述基础上还包括了光纤与波导的耦合损耗、波导内部传输的损耗等。因此，测得的LR-SPP波导输出功率最大值远小于激光器的实际输入功率。（问题：真实的波导的输出功率应当是测量值减去光纤对光纤功率吧）
+\end{enumerate}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{images/Tapered-Fiber.png}
+    \caption{拉锥透镜光纤示意图}
+    \label{fig:Tapered-Fiber}
+\end{figure}
+
+
+\newpage
+\appendix
+
+\section{LR-SPP波导输出功率测量}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{cc|cc}
+        \toprule
+        \multicolumn{2}{c|}{Y方向} & \multicolumn{2}{c}{Z方向} \\
+        \midrule
+        旋钮示数 & 输出光功率/dBm & 旋钮示数 & 输出光功率/dBm \\
+        \midrule
+        27 & -37.69 & 9 & -36.85 \\
+        26 & -34.96 & 10 & -33.95 \\
+        25 & -32.56 & 11 & -30.64 \\
+        23.5 & -30.55 & 12 & -29.41 \\
+        22 & -29.69 & 13 & -28.44 \\
+        20.5 & -28.39 & 14 & -27.97 \\
+        19 & -28.07 & 15 & -28.07 \\
+        17.5 & -28.19 & 16 & -28.99 \\
+        16 & -28.56 & 17 & -29.97 \\
+        14.5 & -29.13 & 18 & -32.03 \\
+        13 & -30.38 & 19 & -33.60 \\
+        11.5 & -31.05 & 20 & -35.36 \\
+        10 & -31.68 & 21 & -38.38 \\
+        8.5 & -32.64 & 22 & -39.93 \\
+        7 & -33.52 &  & \\
+        5.5 & -34.46 &  & \\
+        4 & -36.05 &  & \\
+        2.5 & -36.69 &  & \\
+        1 & -37.29 &  & \\
+        0 & -37.62 &  & \\
+        \bottomrule
+        \multicolumn{2}{c|}{光纤对光纤功率/dBm} & \multicolumn{2}{c}{-4.01} \\
+        \bottomrule
+    \end{tabular}
+    \caption{LR-SPP波导输出功率测量结果}
+    \label{tab:LR-SPP-Power-Measurement}
+\end{table}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.9\linewidth]{images/LR-SPP-Power-Measurement.pdf}
+    \caption{LR-SPP波导输出功率测量记录表（扫描版）}
+\end{figure}
+
+
+\end{document}
